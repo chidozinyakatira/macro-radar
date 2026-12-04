@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_worldbank_indicators
+    columns:
+      - name: country_code
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ZWE', 'NGA', 'ZAF', 'USA', 'GBR', 'JPN', 'CHN']
+      - name: indicator
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['inflation_cpi_pct', 'gdp_growth_pct', 'unemployment_pct', 'real_interest_rate_pct']
+      - name: year
+        tests:
+          - not_null
+      - name: value
+        tests:
+          - not_null
