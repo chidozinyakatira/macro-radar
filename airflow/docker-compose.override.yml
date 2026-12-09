@@ -1,0 +1,7 @@
+services:
+  airflow-worker:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/gcp/application_default_credentials.json
+    volumes:
+      - C:/Users/zinya/AppData/Roaming/gcloud:/opt/airflow/gcp:ro
+      - ../:/opt/airflow/project
