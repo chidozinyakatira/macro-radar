@@ -6,7 +6,7 @@ A small end-to-end data pipeline that loads public macroeconomic data, models it
 
 **Live dashboard:** https://datastudio.google.com/reporting/596fb75f-a118-4dbb-8e6e-1c7a63d4b64c
 
-![Dashboard screenshot](Pictures/Screenshot 2026-12-14 122135.png)
+![Dashboard screenshot](Pictures/dashboard1.png)
 
 ## What it does
 
