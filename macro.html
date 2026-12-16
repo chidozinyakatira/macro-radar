@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Radar: Zimbabwe's inflation versus the world</title>
+<meta name="description" content="An end-to-end data pipeline comparing Zimbabwe's inflation with six other countries, from World Bank data to a live dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#16241A;background:#F6FBF6}
+a{color:#1B5E20}a:hover{color:#0F3D14}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div style="width:100%;background:#F6FBF6;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif;color:#16241A">
+
+<!-- NAV -->
+<header style="display:flex;flex-direction:column;align-items:center;border-bottom:1px solid #C8E6C9;background:#F6FBF6">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:28px;height:28px;border-radius:50%;background:#1B5E20;display:flex;align-items:center;justify-content:center"><div style="width:10px;height:10px;border-radius:50%;background:#C8E6C9"></div></div>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#16241A">Macro Radar</span>
+</div>
+<nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500">
+<a href="#findings" style="color:#16241A;text-decoration:none">Findings</a>
+<a href="#pipeline" style="color:#16241A;text-decoration:none">Pipeline</a>
+<a href="#limits" style="color:#16241A;text-decoration:none">Limits</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- HERO -->
+<div style="display:flex;flex-direction:column;align-items:center">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:88px 24px 72px;display:flex;flex-direction:column;gap:28px">
+<div style="align-self:flex-start;background:#C8E6C9;color:#14301A;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px">Data pipeline project</div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,8vw,72px);line-height:1.05;overflow-wrap:break-word;letter-spacing:-0.02em;max-width:900px;color:#16241A">Zimbabwe's inflation versus the world</h1>
+<p style="margin:0;font-size:21px;line-height:1.55;max-width:720px;color:#3F5243">How did Zimbabwe's inflation compare with other countries, and how often did each country lose control of it? An end-to-end pipeline from public World Bank data to a live dashboard.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">
+<a href="https://datastudio.google.com/reporting/596fb75f-a118-4dbb-8e6e-1c7a63d4b64c" style="background:#1B5E20;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:17px;padding:16px 28px;border-radius:10px">Open the live dashboard</a>
+<a href="https://github.com/chidozinyakatira/macro-radar" style="background:#C8E6C9;color:#14301A;text-decoration:none;font-weight:600;font-size:17px;padding:16px 28px;border-radius:10px">View the code on GitHub</a>
+</div>
+</div>
+</div>
+
+<!-- STATS -->
+<div style="display:flex;flex-direction:column;align-items:center">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:0 24px 80px;display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 240px;min-width:0;background:#C8E6C9;border-radius:16px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#14301A">557.2%</span>
+<span style="font-size:16px;line-height:1.4;color:#243B28">Zimbabwe's peak annual inflation, the highest of the seven countries</span>
+</div>
+<div style="flex:1 1 240px;min-width:0;background:#C8E6C9;border-radius:16px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#14301A">10.07%</span>
+<span style="font-size:16px;line-height:1.4;color:#243B28">Average inflation across all seven countries and 36 years</span>
+</div>
+<div style="flex:1 1 240px;min-width:0;background:#C8E6C9;border-radius:16px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#14301A">13</span>
+<span style="font-size:16px;line-height:1.4;color:#243B28">Country-years of high or extreme inflation, counted across all countries</span>
+</div>
+<div style="flex:1 1 240px;min-width:0;background:#C8E6C9;border-radius:16px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;color:#14301A">7</span>
+<span style="font-size:16px;line-height:1.4;color:#243B28">Countries compared, 1990 to 2025, from the World Bank</span>
+</div>
+</div>
+</div>
+
+<!-- FINDINGS -->
+<section id="findings" style="display:flex;flex-direction:column;align-items:center;background:#FFFFFF;border-top:1px solid #C8E6C9;border-bottom:1px solid #C8E6C9">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:80px 24px;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#1B5E20">Key takeaways</span>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;line-height:1.1;letter-spacing:-0.01em;color:#16241A">What the data says</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3F5243">Years are sorted into inflation bands so each country's record can be compared at a glance.</p>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:18px;height:18px;border-radius:4px;background:#B5C766"></span>Low, under 5%</div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:18px;height:18px;border-radius:4px;background:#F4A04F"></span>Moderate, 5 to 20%</div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:18px;height:18px;border-radius:4px;background:#B07FE8"></span>High, 20 to 100%</div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:18px;height:18px;border-radius:4px;background:#4285F4"></span>Extreme, 100% and above</div>
+<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:18px;height:18px;border-radius:4px;background:#2BB5C8"></span>No data published</div>
+</div>
+</div>
+<div style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<div style="background:#F6FBF6;border:1px solid #C8E6C9;border-radius:14px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start">
+<span style="flex:none;width:12px;height:12px;border-radius:50%;background:#4285F4;margin-top:8px"></span>
+<span style="font-size:18px;line-height:1.55;color:#16241A">Zimbabwe's inflation peaked at 557% in 2020, the highest of the seven countries.</span>
+</div>
+<div style="background:#F6FBF6;border:1px solid #C8E6C9;border-radius:14px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start">
+<span style="flex:none;width:12px;height:12px;border-radius:50%;background:#F4A04F;margin-top:8px"></span>
+<span style="font-size:18px;line-height:1.55;color:#16241A">Nigeria never had a year under 5% inflation, and spent about 8 years above 20%.</span>
+</div>
+<div style="background:#F6FBF6;border:1px solid #C8E6C9;border-radius:14px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start">
+<span style="flex:none;width:12px;height:12px;border-radius:50%;background:#B5C766;margin-top:8px"></span>
+<span style="font-size:18px;line-height:1.55;color:#16241A">Japan stayed under 5% every year. The US, UK and China were low in almost every year.</span>
+</div>
+<div style="background:#F6FBF6;border:1px solid #C8E6C9;border-radius:14px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start">
+<span style="flex:none;width:12px;height:12px;border-radius:50%;background:#B07FE8;margin-top:8px"></span>
+<span style="font-size:18px;line-height:1.55;color:#16241A">South Africa sat mostly in the moderate 5 to 20% band.</span>
+</div>
+<div style="background:#F6FBF6;border:1px solid #C8E6C9;border-radius:14px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start">
+<span style="flex:none;width:12px;height:12px;border-radius:50%;background:#2BB5C8;margin-top:8px"></span>
+<span style="font-size:18px;line-height:1.55;color:#16241A">Zimbabwe has no published data for most of the 36 years. Its record is incomplete, so its low-inflation years are not the whole story.</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline" style="display:flex;flex-direction:column;align-items:center">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:88px 24px 80px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:14px;max-width:700px">
+<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#1B5E20">How it works</span>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;line-height:1.1;letter-spacing:-0.01em;color:#16241A">Four steps, one trigger</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3F5243">One run in Airflow loads fresh data, rebuilds the models and runs the tests. If a test fails, the pipeline stops.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 230px;min-width:0;background:#FFFFFF;border:1px solid #A5D6A7;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<span style="width:36px;height:36px;border-radius:50%;background:#C8E6C9;color:#14301A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">1</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#16241A">Ingest</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">A Python script pulls four World Bank indicators: inflation, GDP growth, unemployment and the real interest rate.</span>
+<span style="align-self:flex-start;background:#C8E6C9;color:#14301A;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">Python, BigQuery</span>
+</div>
+<div style="flex:1 1 230px;min-width:0;background:#FFFFFF;border:1px solid #A5D6A7;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<span style="width:36px;height:36px;border-radius:50%;background:#C8E6C9;color:#14301A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">2</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#16241A">Orchestrate</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">An Airflow DAG runs the load, then the dbt build, on a monthly schedule or on demand.</span>
+<span style="align-self:flex-start;background:#C8E6C9;color:#14301A;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">Airflow, Docker</span>
+</div>
+<div style="flex:1 1 230px;min-width:0;background:#FFFFFF;border:1px solid #A5D6A7;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<span style="width:36px;height:36px;border-radius:50%;background:#C8E6C9;color:#14301A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">3</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#16241A">Model</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">dbt cleans the raw table, pivots it by country and year, and adds inflation bands and the gap versus the US. Six data tests guard the staging layer.</span>
+<span style="align-self:flex-start;background:#C8E6C9;color:#14301A;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">dbt Core</span>
+</div>
+<div style="flex:1 1 230px;min-width:0;background:#FFFFFF;border:1px solid #A5D6A7;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px">
+<span style="width:36px;height:36px;border-radius:50%;background:#C8E6C9;color:#14301A;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">4</span>
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#16241A">Visualise</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">A Looker Studio dashboard reads the final table directly, with country and date controls.</span>
+<span style="align-self:flex-start;background:#C8E6C9;color:#14301A;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px">Looker Studio</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COUNTRIES -->
+<section style="display:flex;flex-direction:column;align-items:center;background:#C8E6C9">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:64px 24px;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;line-height:1.15;color:#14301A">Seven countries, one question</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;max-width:720px;color:#243B28">Zimbabwe is the subject. The others cover another high-inflation case, a regional neighbour, advanced economies and a managed Asian economy.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<span style="background:#1B5E20;color:#FFFFFF;font-weight:600;font-size:16px;padding:12px 20px;border-radius:999px">Zimbabwe</span>
+<span style="background:#FFFFFF;color:#14301A;font-weight:500;font-size:16px;padding:12px 20px;border-radius:999px">Nigeria</span>
+<span style="background:#FFFFFF;color:#14301A;font-weight:500;font-size:16px;padding:12px 20px;border-radius:999px">South Africa</span>
+<span style="background:#FFFFFF;color:#14301A;font-weight:500;font-size:16px;padding:12px 20px;border-radius:999px">United States</span>
+<span style="background:#FFFFFF;color:#14301A;font-weight:500;font-size:16px;padding:12px 20px;border-radius:999px">United Kingdom</span>
+<span style="background:#FFFFFF;color:#14301A;font-weight:500;font-size:16px;padding:12px 20px;border-radius:999px">Japan</span>
+<span style="background:#FFFFFF;color:#14301A;font-weight:500;font-size:16px;padding:12px 20px;border-radius:999px">China</span>
+</div>
+</div>
+</section>
+
+<!-- LIMITS -->
+<section id="limits" style="display:flex;flex-direction:column;align-items:center">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:88px 24px 80px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:14px;max-width:700px">
+<span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#1B5E20">Honest limits</span>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:42px;line-height:1.1;letter-spacing:-0.01em;color:#16241A">What this data cannot show</h2>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border:1px solid #C8E6C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:600;font-size:18px;color:#16241A">Zimbabwe's series is incomplete</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">The World Bank does not publish its inflation before 2010, so the 2000s hyperinflation is not in this data. Gaps are shown as "no data", never filled in.</span>
+</div>
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border:1px solid #C8E6C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:600;font-size:18px;color:#16241A">Seven countries, annual data</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">This describes these countries only. Inflation and weak growth moving together does not show that one caused the other.</span>
+</div>
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border:1px solid #C8E6C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:600;font-size:18px;color:#16241A">Runs where Docker runs</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">Airflow lives on a laptop, so "scheduled" means "when it is switched on".</span>
+</div>
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border:1px solid #C8E6C9;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<span style="font-weight:600;font-size:18px;color:#16241A">Band thresholds are my own</span>
+<span style="font-size:15px;line-height:1.55;color:#3F5243">The inflation bands are chosen for readability and are not an official definition. The pipeline also uses a pre-release version of dbt.</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer style="display:flex;flex-direction:column;align-items:center;background:#14301A">
+<div style="width:100%;max-width:1120px;box-sizing:border-box;padding:48px 24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#FFFFFF">Macro Radar</span>
+<span style="font-size:14px;color:#C8E6C9">Source: World Bank. Built with Python, Airflow, BigQuery, dbt and Looker Studio.</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;font-weight:500">
+<a href="https://datastudio.google.com/reporting/596fb75f-a118-4dbb-8e6e-1c7a63d4b64c" style="color:#C8E6C9">Dashboard</a>
+<a href="https://github.com/chidozinyakatira/macro-radar" style="color:#C8E6C9">GitHub</a>
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
