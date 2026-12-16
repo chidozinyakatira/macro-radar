@@ -5,17 +5,15 @@ from airflow.sdk import dag, task
 
 DBT_CMD = (
     "set -e; "
-    "if [ ! -x /tmp/dbt_venv/bin/dbt ]; then "
-    "python -m venv /tmp/dbt_venv && /tmp/dbt_venv/bin/pip install --quiet dbt-bigquery; fi; "
     "cd /opt/airflow/project/macro_radar && "
-    "/tmp/dbt_venv/bin/dbt build --profiles-dir /opt/airflow/project/airflow/dbt_profiles"
+    "/home/airflow/dbt_venv/bin/dbt build --profiles-dir /opt/airflow/project/airflow/dbt_profiles"
 )
 
 
 @dag(
     dag_id="macro_radar_pipeline",
     start_date=datetime(2026, 1, 1),
-    schedule=None,
+    schedule="@monthly",
     catchup=False,
 )
 def macro_radar_pipeline():
